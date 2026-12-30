@@ -1,0 +1,10 @@
+# Hasil kompilasi Java with Ant (NetBeans)
+build/
+dist/
+
+# Pengaturan privat & path lokal NetBeans (wajib diabaikan)
+nbproject/private/
+
+# File cache sistem operasi
+.DS_Store
+Thumbs.db
