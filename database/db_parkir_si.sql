@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 30, 2026 at 07:26 AM
+-- Generation Time: Dec 31, 2026 at 02:20 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.37
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `db_parkir_si`
 --
+CREATE DATABASE IF NOT EXISTS `db_parkir_si` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `db_parkir_si`;
 
 -- --------------------------------------------------------
 
@@ -56,16 +58,17 @@ CREATE TABLE `tb_parkir` (
   `waktu_masuk` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `waktu_keluar` datetime DEFAULT NULL,
   `biaya` int NOT NULL DEFAULT '0',
-  `status` enum('Masuk','Keluar') NOT NULL DEFAULT 'Masuk'
+  `status` enum('Masuk','Keluar') NOT NULL DEFAULT 'Masuk',
+  `id_user` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `tb_parkir`
 --
 
-INSERT INTO `tb_parkir` (`id_parkir`, `plat_nomor`, `id_jenis`, `waktu_masuk`, `waktu_keluar`, `biaya`, `status`) VALUES
-(1, 'Z 1234 AB', 1, '2026-12-30 14:23:56', NULL, 0, 'Masuk'),
-(2, 'Z 5678 CD', 2, '2026-12-30 14:23:56', NULL, 0, 'Masuk');
+INSERT INTO `tb_parkir` (`id_parkir`, `plat_nomor`, `id_jenis`, `waktu_masuk`, `waktu_keluar`, `biaya`, `status`, `id_user`) VALUES
+(1, 'Z 1234 AB', 1, '2026-12-30 14:23:56', NULL, 0, 'Masuk', NULL),
+(2, 'Z 5678 CD', 2, '2026-12-30 14:23:56', NULL, 0, 'Masuk', NULL);
 
 -- --------------------------------------------------------
 
@@ -104,7 +107,8 @@ ALTER TABLE `tb_jenis_kendaraan`
 ALTER TABLE `tb_parkir`
   ADD PRIMARY KEY (`id_parkir`),
   ADD KEY `idx_plat` (`plat_nomor`),
-  ADD KEY `id_jenis` (`id_jenis`);
+  ADD KEY `id_jenis` (`id_jenis`),
+  ADD KEY `id_user` (`id_user`);
 
 --
 -- Indexes for table `tb_users`
@@ -143,7 +147,8 @@ ALTER TABLE `tb_users`
 -- Constraints for table `tb_parkir`
 --
 ALTER TABLE `tb_parkir`
-  ADD CONSTRAINT `tb_parkir_ibfk_1` FOREIGN KEY (`id_jenis`) REFERENCES `tb_jenis_kendaraan` (`id_jenis`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `tb_parkir_ibfk_1` FOREIGN KEY (`id_jenis`) REFERENCES `tb_jenis_kendaraan` (`id_jenis`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `tb_parkir_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `tb_users` (`id_user`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
