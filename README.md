@@ -6,11 +6,10 @@
 
 | Anggota | NIM | Nama | Akun GitHub | Peran |
 |---|---|---|---|---|
-| 1 | [NIM] | Gustian [nama lengkap] | [gustianf](https://github.com/gustianf) | Arsitek DB & Auth |
+| 1 | 7020250004 | Rizqy Gustian Firdaus | [gustianf](https://github.com/gustianf) | Arsitek DB & Auth |
 | 2 | [NIM] | [Nama] | [tautan] | Navigasi & Master |
 | 3 | [NIM] | [Nama] | [tautan] | Transaksi & JOIN |
-| 4 | [NIM] | [Nama] | [tautan] | Pencarian & Validasi |
-| 5 | [NIM] | [Nama] | [tautan] | Laporan & QA |
+| 4 | [NIM] | [Nama] | [tautan] | Pencarian, Validasi, Laporan & QA |
 
 ## 📝 Deskripsi Aplikasi
 
@@ -127,7 +126,6 @@ Laporan lengkap: [Laporan_Kelompok5.pdf](docs/Laporan_Kelompok5.pdf)
 | 2 | [diisi] |
 | 3 | [diisi] |
 | 4 | [diisi] |
-| 5 | [diisi] |
 
 ### Riwayat Commit
 
